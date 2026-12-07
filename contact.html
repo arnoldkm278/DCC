@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us — Mafuri Motors</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styles.css">
+    <script src="animations.js"></script>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="index.html">
+    <img src="./assets/Disciple Church Globe Logo.png" alt="Disciple Church logo">
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li class="has-dropdown">
+      <a href="#" aria-haspopup="true">About Us</a>
+      <div class="dropdown">
+        <ul class="dropdown-inner">
+          <li><a href="story.html">Our Story</a></li>
+          <li><a href="leadership.html">Our Leadership</a></li>
+          <li><a href="ministries.html">Ministries</a></li>
+        </ul>
+      </div>
+    </li>
+    <li><a href="location.html">Locations</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+
+  <a class="stream-btn" href="stream.html" id="stream-open"><i class='bx bx-podcast'></i> Stream</a>
+</nav>
+
+    <main class="contact">
+        <div class="form-container">
+            <form action="https://api.web3forms.com/'submit" method="POST" class="form"  id="contactForm">
+                <span class="eyebrow">Contact</span>
+                <h2>Get In Touch</h2>
+                <hr>
+                <p>Send us a message and we'll get back to you as soon as we can.</p>
+
+                <input class="form-input" type="text" id="fromName" placeholder="Your Name" required>
+                <input class="form-input" type="email" id="fromEmail" placeholder="Your Email" required>
+                <textarea class="form-input" id="messageBody" placeholder="Your Message" rows="5" required></textarea>
+
+                <button type="submit" class="email-btn">
+                    <i class='bx bx-envelope'></i> Send Email
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+        const DEALERSHIP_EMAIL = "info@mafurimotors.co.za"; // replace with the real address
+
+        document.getElementById("contactForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const name = document.getElementById("fromName").value;
+            const email = document.getElementById("fromEmail").value;
+            const message = document.getElementById("messageBody").value;
+
+            const subject = `New enquiry from ${name}`;
+            const body = `${message}\n\n— ${name} (${email})`;
+
+            window.location.href =
+                `mailto:${DEALERSHIP_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+    </script>
+
+    <footer class="footer">
+   <div class="footer-top">
+        <div class="footer-brand">
+            <a href="#home" class="footer-logo">
+                <img src="./assets/Disciple Church Globe Logo.png" alt="AiykeTV logo">
+                <span >Disciple Church Of Chirst</span>
+            </a>
+            <p>Disciple Church of Christ is rooted in the Word of God ( Bible) with the vision mandate to Heal, Deliver & prepare people for rapture</p>
+        </div>
+
+        <div class="socials">
+            <h4>Socials</h4>
+            <a href="https://www.tiktok.com/@kizitoamadi?_r=1&_t=ZS-9C1v7I8XcjB"><i class='bx bxl-tiktok'></i></a>
+            <a href="https://www.facebook.com/share/1A3Cg33T35/"><i class='bx bxl-facebook'></i></a>
+            <a href="tiktok.com"><i class='bx bxl-instagram'></i></a>
+        </div>
+
+        <div class="footer-col">
+            <h4>Quick Links</h4>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="#aboutUs">About Us</a></li>
+                <li><a href="story.html">Our Story</a></li>
+                <li><a href="leadership.html">Our Leaderships</a></li>
+                <li><a href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <ul>
+                <li><a href="mailto:dcc4christ@gmail.com">dcc4christ@gmail.com</a></li>
+                <li><a href="tel:+270000000000">+27 74 7460 951</a></li>
+                <li>South Africa, Johannesburg, Hillbrow 127 Claim Street </li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="footer-bottom">
+        <p>&copy; 2026 Disciple Church Of Chirst. All rights reserved.</p>
+    </div>
+</footer>
+</body>
+</html>
